@@ -10,6 +10,7 @@ shell-integration-features = no-title
 window-padding-balance = true
 window-save-state = always
 window-colorspace = "display-p3"
+clipboard-paste-protection = false
 
 # =========================
 # Breakline 

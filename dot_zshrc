@@ -39,9 +39,6 @@ export GEM_PATH="/Users/kentaro_okamoto/.gem/ruby/3.4.0:/opt/homebrew/lib/ruby/g
 export PATH="$HOME/.rbenv/bin:$PATH"
 eval "$(rbenv init - zsh)"
 
-# Starship
-eval "$(starship init zsh)"
-
 # Set window title to current directory name
 autoload -Uz add-zsh-hook
 _set_window_title() {
@@ -50,12 +47,17 @@ _set_window_title() {
 add-zsh-hook precmd _set_window_title
 add-zsh-hook preexec _set_window_title
 
-# bun completions
-[ -s "/Users/kentaro_okamoto/.bun/_bun" ] && source "/Users/kentaro_okamoto/.bun/_bun"
-
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
+# Prompt: starship は遅かったので、外部コマンドなしの zsh 標準機能で再現する。
+autoload -Uz vcs_info
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' check-for-changes true
+zstyle ':vcs_info:git:*' stagedstr '+'
+zstyle ':vcs_info:git:*' unstagedstr '!'
+zstyle ':vcs_info:git:*' formats ' on %F{magenta}%b%f%F{red}%c%u%f'
+zstyle ':vcs_info:git:*' actionformats ' on %F{magenta}%b|%a%f%F{red}%c%u%f'
+add-zsh-hook precmd vcs_info
+setopt prompt_subst
+PROMPT=$'\n%F{cyan}%~%f${vcs_info_msg_0_}\n%(?.%F{green}.%F{red})❯%f '
 
 # zoxide
 if [[ $- == *i* ]]; then

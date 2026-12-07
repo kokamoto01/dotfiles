@@ -1,16 +1,8 @@
 {
   "permissions": {
     "deny": [
-      "Bash(git push -f *)",
-      "Bash(git push --force *)",
-      "Bash(git reset --hard *)",
-      "Bash(git checkout .)",
-      "Bash(git clean -f *)",
-      "Bash(git add .)",
-      "Bash(git add -A)",
       "Bash(rm -rf *)",
       "Bash(rm -r *)",
-      "Bash(chmod 777 *)",
       "Bash(chmod -R *)",
       "Bash(chown -R *)",
       "Bash(killall *)",
@@ -29,7 +21,6 @@
       "Bash(npm publish *)",
       "Bash(yarn publish *)",
       "Bash(pnpm publish *)",
-      "Bash(*deploy*)",
       "Bash(terraform apply *)",
       "Bash(terraform destroy *)",
       "Bash(kubectl apply *)",
@@ -40,48 +31,12 @@
       "Bash(aws * --no-cli-pager)",
       "Bash(gcloud * --quiet)",
       "Read(**/.env)",
-      "Read(**/.env.*)",
       "mcp__claude_ai_Slack__slack_send_message",
       "mcp__claude_ai_Slack__slack_schedule_message"
     ],
     "defaultMode": "auto"
   },
-  "statusLine": {
-    "type": "command",
-    "command": "bun x ccusage statusline --no-offline --cost-source both --visual-burn-rate emoji --context-low-threshold 60 --context-medium-threshold 90",
-    "padding": 0
-  },
-  "enabledPlugins": {
-    "lua-lsp@claude-plugins-official": true,
-    "datadog@claude-plugins-official": true
-  },
-  "extraKnownMarketplaces": {
-    "micronity": {
-      "source": {
-        "source": "git",
-        "url": "https://github.com/metaps/sre-ops-report-skill.git",
-        "ref": "feat/plugin-structure"
-      },
-      "autoUpdate": true
-    }
-  },
-  "sandbox": {
-    "enabled": true,
-    "autoAllowBashIfSandboxed": true,
-    "filesystem": {
-      "denyRead": [
-        "~/.ssh",
-        "~/.gnupg",
-        "~/.aws",
-        "~/.config/gcloud",
-        "~/.bash_history",
-        "~/.zsh_history"
-      ]
-    }
-  },
-  "effortLevel": "high",
-  "skipDangerousModePermissionPrompt": true,
-  "skipAutoPermissionPrompt": true,
+  "model": "opus[1m]",
   "hooks": {
     "PostToolUse": [
       {
@@ -103,6 +58,90 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '/Users/kentaro_okamoto/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
+          }
+        ]
+      }
     ]
-  }
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "ccstatusline",
+    "padding": 0,
+    "refreshInterval": 10
+  },
+  "enabledPlugins": {
+    "lua-lsp@claude-plugins-official": true,
+    "datadog@claude-plugins-official": true,
+    "ponytail@ponytail": true,
+    "skill-creator@claude-plugins-official": true,
+    "yomiyasu@yomiyasu": true,
+    "sre@micronity": true,
+    "pstack@cursor-plugins": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "yomiyasu": {
+      "source": {
+        "source": "github",
+        "repo": "nanaism/yomiyasu"
+      }
+    },
+    "micronity": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/metaps/sre-ops.git"
+      }
+    },
+    "cursor-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "cursor/plugins"
+      }
+    }
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "filesystem": {
+      "denyRead": [
+        "~/.ssh",
+        "~/.gnupg",
+        "~/.aws",
+        "~/.config/gcloud",
+        "~/.bash_history",
+        "~/.zsh_history"
+      ]
+    },
+    "excludedCommands": [
+      "gh *"
+    ]
+  },
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "skipAutoPermissionPrompt": true
 }

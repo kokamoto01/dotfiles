@@ -4,4 +4,4 @@
 
 vim.keymap.set("n", "<leader>t", function()
   Snacks.terminal()
-end, { desc = "Floating Terminal" })
+end, { desc = "Terminal" })

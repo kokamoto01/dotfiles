@@ -75,6 +75,8 @@ return {
           },
           layout = {
             preset = "sidebar",
+            -- sidebar プリセット下部の空プレビュー枠を消す
+            preview = false,
             layout = { width = 30 },
           },
           win = {
